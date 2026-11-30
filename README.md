@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ghfind.com/u/koloyaaa?ref=badge"><img src="https://ghfind.com/api/card/koloyaaa?theme=dark" alt="GitHub Roast" width="600" /></a>
+  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/profile-banner.png" width="100%" alt="Koloyaaa GitHub profile banner">
 </p>
 
 <details>
@@ -534,9 +534,11 @@ Je contribue à des projets open source par des corrections de bugs, des amélio
 ---
 
 <p align="center">
-  <strong>感谢来访！期待与你一起创造有趣的东西。✨</strong>
+  <strong>感谢来访！期待与你一起创造有趣的东西。✨<br>
+  Thanks for stopping by! Let's build something great together. ✨<br>
+  Merci de votre visite ! Créons de belles choses ensemble. ✨</strong>
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1F6FEB,100:0D1117&amp;height=70&amp;section=footer" width="100%" alt="Footer">
+  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0F172A,50:1D3437,100:68B899&amp;height=70&amp;section=footer" width="100%" alt="Footer">
 </p>
