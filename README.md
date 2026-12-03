@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/profile-banner.png" width="100%" alt="Koloyaaa GitHub profile banner">
+  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/github-ranked-2026.webp" width="80%" alt="GitHub Ranked S2026 - Emerald II">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/ghfind-profile.webp" width="48%" alt="ghfind GitHub rank - @koloyaaa">
 </p>
 
 <details>
@@ -164,14 +168,8 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=github_dark_dimmed&amp;rank_icon=github">
     <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github">
-    <img src="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github" height="140" alt="GitHub 统计数据">
+    <img src="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github" height="165" alt="GitHub 统计数据">
   </picture>
-  <a href="https://github-ranked.vercel.app/Koloyaaa" title="GitHub Ranked · 2026">
-    <img src="https://github-ranked.vercel.app/api/rank/Koloyaaa?season=2026&amp;theme=default" height="140" alt="GitHub Ranked 2026 段位与评分">
-  </a>
-</p>
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Koloyaaa&amp;layout=compact&amp;hide_border=true&amp;theme=github_dark_dimmed">
     <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Koloyaaa&amp;layout=compact&amp;hide_border=true&amp;theme=default">
@@ -345,14 +343,8 @@ I contribute bug fixes, security improvements, and documentation updates to open
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=github_dark_dimmed&amp;rank_icon=github">
     <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github">
-    <img src="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github" height="140" alt="GitHub statistics">
+    <img src="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github" height="165" alt="GitHub statistics">
   </picture>
-  <a href="https://github-ranked.vercel.app/Koloyaaa" title="GitHub Ranked · 2026">
-    <img src="https://github-ranked.vercel.app/api/rank/Koloyaaa?season=2026&amp;theme=default" height="140" alt="GitHub Ranked 2026 rating card">
-  </a>
-</p>
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Koloyaaa&amp;layout=compact&amp;hide_border=true&amp;theme=github_dark_dimmed">
     <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Koloyaaa&amp;layout=compact&amp;hide_border=true&amp;theme=default">
@@ -526,14 +518,8 @@ Je contribue à des projets open source par des corrections de bugs, des amélio
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=github_dark_dimmed&amp;rank_icon=github">
     <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github">
-    <img src="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github" height="140" alt="Statistiques GitHub">
+    <img src="https://github-readme-stats.vercel.app/api?username=Koloyaaa&amp;show_icons=true&amp;hide_border=true&amp;theme=default&amp;rank_icon=github" height="165" alt="Statistiques GitHub">
   </picture>
-  <a href="https://github-ranked.vercel.app/Koloyaaa" title="GitHub Ranked · 2026">
-    <img src="https://github-ranked.vercel.app/api/rank/Koloyaaa?season=2026&amp;theme=default" height="140" alt="Classement GitHub Ranked 2026">
-  </a>
-</p>
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Koloyaaa&amp;layout=compact&amp;hide_border=true&amp;theme=github_dark_dimmed">
     <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Koloyaaa&amp;layout=compact&amp;hide_border=true&amp;theme=default">
