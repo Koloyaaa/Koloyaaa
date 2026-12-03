@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/github-ranked-2026.webp" width="80%" alt="GitHub Ranked S2026 - Emerald II">
+  <img src="https://github-ranked.vercel.app/api/rank/Koloyaaa?season=2026&amp;theme=default" width="80%" alt="GitHub Ranked S2026 - Emerald II">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/ghfind-profile.webp" width="48%" alt="ghfind GitHub rank - @koloyaaa">
+  <img src="https://ghfind.com/api/card/mini/koloyaaa?variant=strip&amp;theme=dark&amp;v=1796289776812" width="48%" alt="ghfind GitHub rank - @koloyaaa">
 </p>
 
 <details>
