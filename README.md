@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Koloyaaa/Koloyaaa/main/assets/github-ranked-original.png" width="80%" alt="GitHub Ranked S2026 - Emerald II (original PNG)">
-</p>
-
-<p align="center">
   <img src="https://ghfind.com/api/card/mini/koloyaaa?variant=strip&amp;theme=dark&amp;v=1796289776812" width="80%" alt="ghfind GitHub rank - @koloyaaa">
 </p>
 
