@@ -1,7 +1,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
-const api = 'https://api.github.com';
+const api = process.env.GITHUB_API_URL || 'https://api.github.com';
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'Koloyaaa-CV-stats' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 async function get(path) {
@@ -63,11 +63,25 @@ const source = await readFile('js/open-source-projects.js', 'utf8');
 const projects = vm.runInNewContext(source + '\n;OPEN_SOURCE_PROJECTS');
 const previous = await readFile('assets/github-repositories.json', 'utf8').then(JSON.parse).catch(() => ({}));
 for (const project of projects) {
+  const saved = previous[project.name] || { stars: project.stars, forks: project.forks };
   try {
     const repo = await get('/repos/' + project.name);
-    previous[project.name] = { stars: repo.stargazers_count, forks: repo.forks_count };
+    if (!Number.isFinite(repo.stargazers_count) || !Number.isFinite(repo.forks_count)) throw new Error('Invalid repository statistics');
+    saved.stars = repo.stargazers_count;
+    saved.forks = repo.forks_count;
   } catch (error) {
     console.warn('Keeping previous repository data for', project.name, error.message);
   }
+  saved.pullRequests ||= {};
+  for (const pr of project.pullRequests || []) {
+    try {
+      const data = await get('/repos/' + project.name + '/pulls/' + pr.number);
+      if (!Number.isFinite(data.additions) || !Number.isFinite(data.deletions)) throw new Error('Invalid PR statistics');
+      saved.pullRequests[pr.number] = { additions: data.additions, deletions: data.deletions };
+    } catch (error) {
+      console.warn('Keeping previous PR data for', project.name, pr.number, error.message);
+    }
+  }
+  previous[project.name] = saved;
 }
 await writeFile('assets/github-repositories.json', JSON.stringify(previous, null, 2) + '\n');
