@@ -1,0 +1,20 @@
+/* Temporary drawing layer for the opening animation. */
+.cursor-opening{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;background-color:var(--bg,#f5f9ff);background-image:linear-gradient(color-mix(in srgb, var(--accent,#316ca2) 5%, transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb, var(--accent,#316ca2) 5%, transparent) 1px,transparent 1px);background-size:40px 40px;transition:opacity .55s ease}
+.cursor-opening.is-ready{background:transparent}
+.cursor-opening__screen{position:absolute;inset:0;display:block}
+.cursor-opening__progress{position:absolute;z-index:2;top:calc(50% + min(120px, 32vw, 35vh));left:50%;transform:translateX(-50%);width:min(260px, 70vw);opacity:1;transition:opacity .35s ease}
+.cursor-opening__progress.is-complete{opacity:0}
+.cursor-opening__track{height:4px;border-radius:99px;background:color-mix(in srgb, var(--accent,#316ca2) 18%, transparent);overflow:hidden}
+.cursor-opening__fill{height:100%;width:0;border-radius:inherit;background:var(--accent,#316ca2);transition:width .2s ease}
+.cursor-opening.is-done{opacity:0}
+.cursor-opening__cursor{position:absolute;top:0;left:0;width:15px;height:18px;filter:drop-shadow(0 2px 2px #0003);will-change:transform}
+.cursor-opening__box{position:absolute;border:1px solid var(--opening-color);opacity:0;transition:opacity .15s}
+.cursor-opening__box.is-visible{opacity:1}
+.cursor-opening__box::after{content:attr(data-size);position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:2px 5px;border-radius:2px;background:var(--opening-color);color:#fff;font:10px monospace;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.cursor-opening{display:none}}
+
+/* Keep the page usable even if the opening script fails. */
+.cursor-opening{animation:cursor-opening-fallback 15s step-end forwards}
+@keyframes cursor-opening-fallback{to{visibility:hidden}}
+
+

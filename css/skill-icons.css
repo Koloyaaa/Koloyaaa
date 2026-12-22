@@ -1,0 +1,65 @@
+.skill-heading .skill-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 14px 0 0 12px;
+  color: var(--accent);
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .62;
+}
+
+@media (max-width: 600px) {
+  .skill-heading {
+    display: block;
+  }
+  .skill-heading > span {
+    grid-column: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .skill-heading .skill-icon {
+    width: 34px;
+    height: 34px;
+    margin: 8px 0 0 8px;
+  }
+}
+
+/* Profile and section navigation */
+@media (min-width: 901px) {
+  .left-col {
+    gap: 16px;
+    justify-content: center;
+  }
+  .left-col #hero {
+    padding: 20px;
+    border: 1px solid var(--page-rule);
+    border-radius: 18px;
+    background: rgba(var(--accent-rgb), .035);
+  }
+  .left-col .hero-row { gap: 14px; }
+  .left-col .avatar { width: 54px; height: 54px; }
+  .left-col .hero-name { font-size: 1.3rem; }
+  .left-col .hero-tagline { border: 0; padding: 0; margin-top: 12px; }
+  .left-col .hero-actions { margin-top: 15px; }
+  .left-col .hero-meta { margin-top: 15px; padding-top: 8px; }
+  .left-col .hm-row { border-bottom: 0; padding: 5px 0; }
+  .left-col .side-nav {
+    padding: 10px 0;
+    border-top: 1px solid var(--page-rule);
+    border-bottom: 1px solid var(--page-rule);
+  }
+  .left-col .side-nav a {
+    padding: 8px 12px;
+    border-radius: 9px;
+    transition: background .2s ease, color .2s ease, opacity .2s ease;
+  }
+  .left-col .side-nav a:hover,
+  .left-col .side-nav a.active {
+    background: rgba(var(--accent-rgb), .08);
+    opacity: 1;
+  }
+  .left-col .hero-foot { padding: 0 12px; border: 0; }
+}

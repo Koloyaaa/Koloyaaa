@@ -1,0 +1,108 @@
+/* Project details share one reading column, with tags separated from the prose. */
+#projects .projects { gap: 24px; }
+.right-col #projects .project-empty { margin: 0; padding: 28px; border: 1px solid var(--page-rule); border-radius: 14px; color: var(--page-muted); text-indent: 0; }
+#projects .p-card[hidden], #projects .project-empty[hidden] { display: none; }
+.repo-list[hidden] { display: none; }
+.right-col #projects .repo-note, .right-col #projects .repo-card p { margin: 0; text-indent: 0; color: var(--page-muted); line-height: 1.7; }
+.repo-note { margin-bottom: 16px !important; font-size: .82rem; }
+.repo-list .repo-card { margin-top: 24px; }
+.repo-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.repo-identity { flex: 1 1 220px; min-width: 0; }
+.repo-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.repo-path { display: inline-block; margin-top: 5px; color: var(--accent); font-size: .82rem; overflow-wrap: anywhere; }
+.project-knowledge-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+#contact .contact-mailto { min-width: 0; overflow-wrap: anywhere; }
+.contact-resume { appearance: none; border: 1px solid var(--page-rule); border-radius: 9px; background: var(--page-surface); color: var(--accent); font-family: inherit; font-size: .85rem; font-weight: 600; line-height: 1.4; padding: 9px 14px; cursor: pointer; }
+.contact-resume:hover { background: var(--page-blue); }
+.contact-resume:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-toast { position: fixed; z-index: 1000; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: calc(100vw - 32px); padding: 11px 18px; border: 1px solid var(--page-rule); border-radius: 10px; background: var(--card); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.16); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.contact-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .contact-toast { transition: none; } }
+.repo-demo { margin: 20px auto 0; max-width: 760px; }
+.repo-demo[hidden] { display: none; }
+.repo-demo-stage { display: grid; grid-template-columns: 38px minmax(0, 660px) 38px; align-items: center; justify-content: center; gap: 10px; }
+.repo-demo a { grid-column: 2; grid-row: 1; display: block; min-width: 0; aspect-ratio: 16 / 9; max-height: 360px; overflow: hidden; border: 1px solid var(--page-rule); border-radius: 12px; background: var(--page-blue); }
+.repo-demo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.repo-demo-arrow { grid-row: 1; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--page-rule); border-radius: 50%; background: var(--card); color: var(--accent); font: 28px/1 sans-serif; cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,.12); }
+.repo-demo-arrow.is-prev { grid-column: 1; }
+.repo-demo-arrow.is-next { grid-column: 3; }
+.repo-demo-arrow-icon { display: block; width: 18px; height: 18px; flex: none; }
+#projects .repo-knowledge { justify-content: center; }
+.repo-demo-stage:not(:has(.repo-demo-arrow)) { display: block; max-width: 660px; margin-inline: auto; }
+@media (max-width: 480px) { .repo-demo-stage { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 6px; } .repo-demo-arrow { width: 32px; height: 32px; font-size: 23px; } }
+.repo-demo-dots { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: 8px; }
+.repo-demo-dot { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.repo-demo-dot::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--page-muted); opacity: .45; }
+.repo-demo-dot.is-active::after { background: var(--accent); opacity: 1; }
+.repo-demo-arrow:focus-visible, .repo-demo-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.repo-evidence { display: block; margin-top: 8px; font-size: .85em; }
+.repo-evidence a { color: var(--accent); }
+#projects .repo-header .repo-stats { flex: 0 1 auto; flex-direction: column; align-items: stretch; justify-content: center; margin: 0; }
+#projects .repo-header .repo-info { margin: 0; align-items: center; }
+#projects .repo-header .repo-stat { border: 1px solid var(--page-rule); border-radius: 9px; background: transparent; color: var(--page-muted); font: 600 .72rem/1.4 system-ui, sans-serif; letter-spacing: .01em; padding: 7px 10px; }
+#projects .repo-header .repo-stat--forks, #projects .repo-header .repo-stat--stars { gap: 6px; border: 0; padding: 2px 0; background: transparent; color: var(--accent); font-size: .9rem; }
+.repo-fork-icon { display: block; width: 18px; height: 18px; flex: none; }
+#projects .repo-header .repo-stat--role { background: var(--page-blue); color: var(--accent); border-color: transparent; }
+#projects .repo-header .repo-stat--stars { color: var(--accent); }
+.repo-contributions { list-style: none; padding: 0; margin: 0; min-width: 0; display: grid; gap: 12px; }
+.repo-contribution { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; min-width: 0; align-items: center; color: var(--page-muted); line-height: 1.7; font-size: .85rem; }
+.repo-pr-meta { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.repo-pr-link { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.repo-pr-description { min-width: 0; overflow-wrap: anywhere; }
+.repo-pr-changes { color: var(--page-muted); font: 600 .63rem/1.5 system-ui, sans-serif; white-space: nowrap; }
+.repo-pr-added { color: #367a83; }
+.repo-pr-removed { color: #bc5c85; }
+html[data-theme="dark"] .repo-pr-added { color: #83cbd0; }
+html[data-theme="dark"] .repo-pr-removed { color: #f2a9c8; }
+.repo-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.repo-head a { color: var(--accent); overflow-wrap: anywhere; }
+.repo-role { color: var(--accent); background: var(--page-blue); border-radius: 99px; padding: 2px 9px; font: 600 .72rem/1.5 sans-serif; }
+.repo-stars { margin-left: auto; color: var(--page-muted); font-size: .8rem; white-space: nowrap; }
+.right-col #projects .repo-card p { margin-top: 8px; font-size: .85rem; overflow-wrap: anywhere; }
+#projects .p-card { overflow: hidden; }
+#projects .p-body { padding: clamp(24px, 3vw, 40px); }
+#projects .p-num { display: block; margin: 0 0 10px; }
+#projects .p-title { display: block; max-width: 100%; line-height: 1.4; overflow-wrap: anywhere; }
+#projects .p-fields { display: flex; flex-direction: column; gap: 0; margin-top: 24px; border-top: 1px solid var(--page-rule); }
+#projects .p-field {
+  display: grid;
+  grid-template-columns: minmax(90px, 125px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 20px;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--page-rule);
+}
+#projects .p-label { white-space: normal; line-height: 1.6; }
+.right-col #projects .p-text { min-width: 0; margin: 0; text-indent: 0; overflow-wrap: anywhere; }
+.right-col #projects .repo-card .p-field .p-text { margin: 0; }
+#projects .p-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; text-indent: 0; }
+#projects .p-stack .chip { display: inline-flex; align-items: center; width: auto; padding: 4px 12px; line-height: 1.5; text-indent: 0; }
+@media (max-width: 600px) {
+  #projects .repo-header .repo-stats { justify-content: flex-start; }
+  #projects .p-body { padding: 24px 20px; }
+  #projects .p-field { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; }
+  #projects .p-fields { margin-top: 20px; }
+  .repo-contribution { grid-template-columns: max-content minmax(0, 1fr); }
+  .repo-pr-link { white-space: normal; }
+}
+
+/* English labels and prose need more room than their Chinese counterparts. */
+html:lang(en) #projects .p-field { grid-template-columns: minmax(125px, 165px) minmax(0, 1fr); align-items: start; }
+html:lang(en) #projects .p-label { padding-top: .2em; line-height: 1.45; }
+html:lang(en) #projects .p-title { line-height: 1.25; letter-spacing: -.025em; overflow-wrap: anywhere; }
+html:lang(en) #projects .p-text, html:lang(en) .repo-pr-description { line-height: 1.75; overflow-wrap: break-word; }
+html:lang(en) #projects .repo-path { overflow-wrap: anywhere; }
+html:lang(en) #projects .repo-info,
+html:lang(en) #projects .repo-stat--license {
+  min-width: 0;
+  max-width: 100%;
+}
+html:lang(en) #projects .repo-stat--license {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  html:lang(en) #projects .p-field { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  html:lang(en) #projects .p-label { padding-top: 0; }
+}

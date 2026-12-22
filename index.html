@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(() => {
+  const key = 'my-cv:scroll:' + location.pathname;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const previousRestoration = history.scrollRestoration;
+  let ready = false;
+  try {
+    const saved = sessionStorage.getItem(key);
+    const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('anim') !== 'off';
+    if (navigation?.type === 'reload' && motion && saved !== null && Number.isFinite(Number(saved))) {
+      window.openingRestoreY = Number(saved);
+      history.scrollRestoration = 'manual';
+    }
+  } catch (_) {}
+  function save() {
+    if (ready) {
+      try { sessionStorage.setItem(key, String(scrollY)); } catch (_) {}
+    }
+  }
+  function complete() {
+    if (ready) return;
+    ready = true;
+    history.scrollRestoration = previousRestoration;
+    save();
+  }
+  addEventListener('scroll', save, { passive: true });
+  addEventListener('pagehide', save);
+  document.addEventListener('openingcomplete', complete, { once: true });
+  setTimeout(complete, 13000);
+})();
+</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('anim')!=='off'){document.documentElement.classList.add('opening-locked');setTimeout(()=>document.documentElement.classList.remove('opening-locked'),12000)}}catch(e){}</script>
+<style>html.opening-locked{overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}html.opening-locked body{overflow:clip;touch-action:none}</style>
+<meta name="description" content="Léo WEE — 上海交通大学信息工程本科生个人品牌官网">
+<title>Léo WEE的个人主页</title>
+<link rel="icon" type="image/png" href="https://github.com/Koloyaaa.png">
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin="">
+<link rel="stylesheet" href="css/cursor-opening.css?v=9">
+<link rel="stylesheet" href="css/scroll-drawing.css?v=4">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/decor.css">
+<link rel="stylesheet" href="css/refinement.css">
+<link rel="stylesheet" href="css/cover.css">
+<link rel="stylesheet" href="css/blue-pink.css">
+<link rel="stylesheet" href="css/editorial.css?v=honors3">
+<link rel="stylesheet" href="css/typography.css?v=19">
+<link rel="stylesheet" href="css/skill-icons.css?v=1">
+<link rel="stylesheet" href="css/honor-tabs.css?v=1">
+<link rel="stylesheet" href="css/sidebar.css?v=29">
+<link rel="stylesheet" href="css/projects.css?v=27">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>
+</head>
+<body>
+<div id="cursor-opening" class="cursor-opening" aria-hidden="true"></div>
+<div class="ui-toggles" role="group" aria-label="页面显示设置">
+  <button id="language-toggle" type="button" class="ui-btn language-toggle" aria-label="Switch language">中文</button>
+  <button id="theme-toggle" type="button" class="ui-btn ui-theme" aria-label="切换深色模式" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+  </button>
+  <button id="anim-toggle" type="button" class="ui-btn ui-anim" aria-label="切换动画" aria-pressed="true">
+    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+  </button>
+</div>
+<div id="progress" aria-hidden="true" style="width: 0%;"></div>
+<div id="cursor-glow" aria-hidden="true" style="transform: translate(-200px, -200px);"></div>
+<div id="cur-dot" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button data-label="返回顶部" id="back-top" type="button" title="返回顶部" aria-label="返回顶部" class=""><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><polyline points="6 14 12 8 18 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></button>
+<div class="bg-geo" aria-hidden="true"><div class="geo-square"></div><div class="geo-cross"></div><div class="geo-ring2" aria-hidden="true"></div><div class="geo-float geo-float-1" aria-hidden="true"><i></i></div><div class="geo-float geo-float-2" aria-hidden="true"><i></i></div><div class="geo-float geo-float-3" aria-hidden="true"><i></i></div></div>
+<section class="cover" aria-label="首页封面">
+  <div class="cover-inner">
+    <div class="cover-intro">
+      <p class="cover-eyebrow">PERSONAL PORTFOLIO</p>
+      <p class="cover-message"><span class="typing-first">保持好奇，</span><br><em class="typing-second">继续探索。</em></p>
+      <div class="cover-card">
+        <div class="cover-card-top">
+          <div class="cover-identity">
+            <h1>Léo WEE<span>.</span></h1>
+            <p class="cover-affiliation" data-language-content="zh">上海交通大学<br>2025级本科 · 信息工程方向</p>
+            <p class="cover-affiliation" data-language-content="en" hidden>Shanghai Jiao Tong University<br>Information Engineering (Class of 2025)</p>
+          </div>
+          <img src="https://github.com/Koloyaaa.png" alt="" width="76" height="76" class="cover-avatar" referrerpolicy="no-referrer">
+        </div>
+        <div class="cover-card-focus"><span>兴趣</span><span data-language-content="zh">AI 前沿应用 · AIGC / AI Agent</span><span data-language-content="en" hidden>AI Frontier Applications · AIGC / AI Agent</span></div>
+        <div class="cover-card-bottom">
+          <div class="cover-github">
+            <a class="cover-contact" href="https://github.com/Koloyaaa" target="_blank" rel="noopener">
+              <span class="cover-contact-label">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                GitHub
+              </span>
+              <span class="cover-contact-value">@Koloyaaa</span><span class="cover-contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="cover-contact-stats">
+              <div><strong id="gh-stars" class="gh-stars-value gh-stat-loading" aria-hidden="true"><span class="gh-spinner" aria-hidden="true"></span></strong><small>Stars</small><span class="cover-stat-help" tabindex="0" aria-describedby="stars-help">?<span class="cover-stat-tooltip" id="stars-help" role="tooltip"><span data-language-content="zh">参与贡献代码的仓库Star总数</span><span data-language-content="en" hidden>Total stars across repositories contributed to</span></span></span></div>
+              <div><strong id="gh-repos" class="gh-repos-value gh-stat-loading" aria-hidden="true"><span class="gh-spinner" aria-hidden="true"></span></strong><small>个人仓库</small><span class="cover-stat-help" tabindex="0" aria-describedby="repos-help">?<span class="cover-stat-tooltip" id="repos-help" role="tooltip"><span data-language-content="zh">个人非Fork公开仓库数</span><span data-language-content="en" hidden>Number of personal public non-fork repositories</span></span></span></div>
+            </div>
+            <div class="cover-rankings">
+              <a class="cover-github-ranking" href="https://ghfind.com/" target="_blank" rel="noopener">
+                <span>ghfind</span>
+                <strong data-language-content="zh">前 15%</strong><strong data-language-content="en" hidden>Top 15%</strong>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="cover-github-ranking" href="https://github-ranked.vercel.app/" target="_blank" rel="noopener">
+                <span>GitHub-Ranked</span>
+                <strong data-language-content="zh">前 4%</strong><strong data-language-content="en" hidden>Top 4%</strong>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <a class="cover-contact" href="mailto:leowee2007@outlook.com">
+            <span class="cover-contact-label">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m3 6 7 5 7-5"/></svg>
+              邮箱
+            </span>
+            <span class="cover-contact-value">leowee2007@outlook.com</span><span class="cover-contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="cover-contact" href="https://x.com/leowee2007" target="_blank" rel="noopener noreferrer">
+            <span class="cover-contact-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h4.5L20 21h-4.5L4 3Zm16 0L4 21"/></svg>
+              X
+            </span>
+            <span class="cover-contact-value">@leowee2007</span><span class="cover-contact-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <a class="cover-details-link" href="#about">向下滚动，查看详细内容 <span aria-hidden="true">↓</span></a>
+    </div>
+    <nav class="cover-index" aria-label="栏目导航">
+      <div class="cover-disc">
+        <button class="cover-disc-center" id="wheel-surprise" type="button" aria-label="播放圆盘彩蛋动画"><span class="center-index" data-language-content="en" hidden><small>01 — 07</small><strong>INDEX</strong></span><span class="center-index" data-language-content="zh"><small>01 — 07</small><strong>目录</strong></span></button>
+        <a class="disc-link disc-1" href="#about"><span class="disc-label"><small>01</small>个人简介</span></a>
+        <a class="disc-link disc-2" href="#intent"><span class="disc-label"><small>02</small>发展意向</span></a>
+        <a class="disc-link disc-3" href="#projects"><span class="disc-label"><small>03</small>项目经历</span></a>
+        <a class="disc-link disc-4" href="#skills"><span class="disc-label"><small>04</small>技术能力</span></a>
+        <a class="disc-link disc-5" href="#edu"><span class="disc-label"><small>05</small>教育背景</span></a>
+        <a class="disc-link disc-6" href="#honors"><span class="disc-label"><small>06</small>荣誉成果</span></a>
+        <a class="disc-link disc-7" href="#experience"><span class="disc-label"><small>07</small>胜任力</span></a>
+      </div>
+    </nav>
+  </div>
+</section>
+<div class="shell">
+  <aside class="left-col">
+    <header id="hero" aria-label="个人简介"><div class="hero-row"><img class="avatar hero-in" style="animation-delay:0s" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" src="https://github.com/Koloyaaa.png" onerror="this.onerror=function(){this.style.display='none'};this.src='https://github.com/Koloyaaa.png'"><div class="hero-name-block hero-in" style="animation-delay:.08s"><h1 class="hero-name">Léo WEE</h1></div></div><p class="hero-tagline hero-in" style="animation-delay:.1s"><span class="i18n-line" data-language-content="zh">上海交通大学 · 2025级本科 · 信息工程方向</span><span class="i18n-line" data-language-content="en" hidden>Shanghai Jiao Tong University<br>Information Engineering (Class of 2025)</span></p><div class="hero-actions hero-in" style="animation-delay:.3s"><a class="btn btn-solid magnetic" href="#projects">查看项目</a><a class="btn btn-ghost magnetic" href="mailto:leowee2007@outlook.com">联系我</a></div><div class="hero-meta hero-in" style="animation-delay:.4s"><div class="hm-row"><span class="hm-label">性别</span><span class="hm-value">男</span></div><div class="hm-row"><span class="hm-label">年龄</span><span class="hm-value">19</span></div><div class="hm-row"><span class="hm-label">语言能力</span><span class="hm-value">英语 CET-4 · 法语 DELF B2+</span></div><div class="hm-row"><span class="hm-label">GitHub</span><span class="hm-value"><a href="https://github.com/Koloyaaa" target="_blank" rel="noopener">Koloyaaa</a> · 个人仓库 <span id="gh-repos" class="gh-repos-value gh-stat-loading" role="status" aria-label="Loading personal repositories"><span class="gh-spinner" aria-hidden="true"></span></span> · 被Star <span id="gh-stars" class="gh-stars-value gh-stat-loading" role="status" aria-label="Loading GitHub stars"><span class="gh-spinner" aria-hidden="true"></span></span></span></div><div class="hm-row"><span class="hm-label">邮箱</span><span class="hm-value"><a href="mailto:leowee2007@outlook.com">leowee2007@outlook.com</a></span></div></div></header>
+    <nav class="side-nav" id="side-nav" aria-label="页面导航"><a class="hero-in active" style="animation-delay:0.4s" href="#about"><small class="nav-index">01</small><span>个人简介</span></a><a class="hero-in" style="animation-delay:0.5s" href="#intent"><small class="nav-index">02</small><span>发展意向</span></a><a class="hero-in" style="animation-delay:0.6s" href="#projects"><small class="nav-index">03</small><span>项目经历</span></a><a class="hero-in" style="animation-delay:0.7s" href="#skills"><small class="nav-index">04</small><span>技术能力</span></a><a class="hero-in" style="animation-delay:0.8s" href="#edu"><small class="nav-index">05</small><span>教育背景</span></a><a class="hero-in" style="animation-delay:0.9s" href="#honors"><small class="nav-index">06</small><span>荣誉成果</span></a><a class="hero-in" style="animation-delay:1s" href="#experience"><small class="nav-index">07</small><span>胜任力</span></a></nav>
+    <div class="scroll-cue show" id="scroll-cue" aria-hidden="true">
+      <span class="cue-lbl">SCROLL DOWN</span>
+      <span class="cue-rail"></span>
+    </div>
+    <div class="hero-foot" id="hero-foot" aria-label="联系方式">
+      <a href="https://github.com/Koloyaaa" target="_blank" rel="noopener noreferrer"><span class="sidebar-contact-label"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</span><strong>@Koloyaaa</strong></a>
+      <a href="mailto:leowee2007@outlook.com"><span class="sidebar-contact-label"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m3 6 7 5 7-5"/></svg><span data-language-content="zh">邮箱</span><span data-language-content="en" hidden>Email</span></span><strong>leowee2007@outlook.com</strong></a>
+      <a href="https://x.com/leowee2007" target="_blank" rel="noopener noreferrer"><span class="sidebar-contact-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h4.5L20 21h-4.5L4 3Zm16 0L4 21"/></svg>X</span><strong>@leowee2007</strong></a>
+    </div>
+  </aside>
+  <main class="right-col">
+    <section class="sec-wrap reveal" id="about" aria-labelledby="about-t">
+      <span class="sec-ghost" aria-hidden="true">01</span>
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title" id="about-t">个人简介</h2><p class="sec-note">初次见面，请多关照</p></div>
+      <div class="about-copy" id="about-copy"><div data-language-content="zh"><p>男，汉族，2007年2月生，福建厦门人。现就读于上海交通大学，大二，信息工程专业，辅修法语，本硕连读。</p><p>2025-2026学年专业排名第11。含人工智能课程在内的<strong>5</strong>门核心课程满绩点，另有<strong>5</strong>门课程接近满绩点。</p><p>2026年上海交通大学三好学生，获上海交通大学本科生优秀奖学金。巴黎卓越工程师学院科创中心成员。担任实践部部长、优秀干事，积极参与将信息技术落地、服务学院建设发展的各项开发任务。上海交通大学本科生研究计划国家级科研项目组成员。<a href="#honors">在多项理工类竞赛中获奖</a>，并在<a href="#projects">GitHub</a>上积极参与开源协作。</p><p>目前对AIGC、AI Agent等AI前沿应用有较浓厚兴趣，未来希望进入相关方向行业工作。</p></div><div data-language-content="en" hidden><p>Male, born in February 2007 in Xiamen, Fujian. I am a second-year student at Shanghai Jiao Tong University and am pursuing a combined bachelor's and master's program in Information Engineering, with a minor in French. </p><p>I ranked 11th in my major in the 2025-2026 academic year. I earned full grade points in <strong>5</strong> core courses, including artificial intelligence, and near-full grade points in another <strong>5</strong> courses.</p><p>In 2026, I was named an Outstanding Student of SJTU and received the SJTU Undergraduate Excellence Scholarship. I am a member of the Innovation Center at the Paris Elite Institute of Technology. I serve as Head of the Practice Department and was recognized as an Outstanding Officer, developing technology to support the institute. I am also a member of a national-level research team under the SJTU Undergraduate Research Program. <a href="#honors">I have won awards in several science and engineering competitions</a> and actively contribute to open-source projects on <a href="#projects">GitHub</a>.</p><p>I am especially interested in emerging AI applications such as AIGC and AI agents, and hope to build a career in this field.</p></div></div>
+
+      <span class="geo-ring" aria-hidden="true"></span>
+    </section>
+    <section class="sec-wrap reveal" id="intent" aria-labelledby="intent-t">
+      <span class="sec-ghost" aria-hidden="true">02</span>
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title" id="intent-t">发展意向</h2><p class="sec-note">求职方向与工作偏好</p></div>
+      <div class="intent-grid">
+        <article class="intent-card"><span class="intent-label">目标岗位</span><p>智能体框架 / AIGC 相关岗位</p></article>
+        <article class="intent-card"><span class="intent-label">发展方向</span><p>围绕前述领域持续积累研发与项目实践经验。</p></article>
+        <article class="intent-card"><span class="intent-label">出差意向</span><p>可接受</p></article>
+        <article class="intent-card"><span class="intent-label">加班意向</span><p>接受有偿加班</p></article>
+        <article class="intent-card"><span class="intent-label">期望工作地点</span><p>在有明确通知和经由本人同意的情况下，接受中国（含大陆和港澳台）、美国、加拿大、欧洲国家、韩国、日本的任意城市的任意实习地点。</p></article>
+      </div>
+    </section>
+    <section class="sec-wrap reveal" id="projects" aria-labelledby="projects-t">
+      <span class="sec-ghost" aria-hidden="true">03</span>
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title" id="projects-t">项目经历</h2><p class="sec-note">那些年亲手造过的轮子们</p></div>
+      <div class="honor-tabs project-tabs" role="tablist" aria-label="项目分类">
+        <button type="button" role="tab" id="project-tab-opensource" aria-controls="project-panel" aria-selected="true" data-category="opensource"><span data-language-content="zh">开源仓库</span><span data-language-content="en" hidden>Open source</span></button>
+        <button type="button" role="tab" id="project-tab-research" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-category="research"><span data-language-content="zh">科研项目</span><span data-language-content="en" hidden>Research</span></button>
+        <button type="button" role="tab" id="project-tab-campus" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-category="campus"><span data-language-content="zh">院校项目</span><span data-language-content="en" hidden>University projects</span></button>
+        <button type="button" role="tab" id="project-tab-games" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-category="games"><span data-language-content="zh">游戏作品</span><span data-language-content="en" hidden>Games</span></button>
+      </div>
+      <div id="project-panel" role="tabpanel" aria-labelledby="project-tab-opensource" tabindex="0">
+      <div class="projects" id="projects-list"><article class="p-card reveal card-l"><div class="p-body"><h3 class="p-title">基于简单机器学习的核反应堆燃料破损检测方案</h3><div class="p-fields"><div class="p-field"><span class="p-label">项目概述</span><p class="p-text">在巴黎卓越工程师学院龚禾林老师指导下，围绕核反应堆燃料破损检测问题，使用 KNN、随机森林等经典机器学习算法进行分类判断。</p></div><div class="p-field"><span class="p-label">我的具体工作</span><p class="p-text">使用 Python 完成数据处理与实验，采用 KNN、随机森林等算法对核反应堆破损状况进行分类；大一下进一步完善核反应数据分析机制，并实现 GUI 与可视化。</p></div><div class="p-field"><span class="p-label">个人职责</span><p class="p-text">参与核心算法实现、实验验证、结果整理与文章撰写。</p></div><div class="p-field"><span class="p-label">知识应用</span><p class="p-text">锻炼了 Python 编程、机器学习基础、数据分析与可视化能力，也提升了学术写作与项目复盘能力。<span class="p-stack"><span class="chip">Python</span><span class="chip">KNN</span><span class="chip">随机森林</span><span class="chip">数据分析</span><span class="chip">GUI</span><span class="chip">可视化</span></span></p></div></div></div></article><article class="p-card reveal card-r"><div class="p-body"><h3 class="p-title">留法勤工俭学运动 3D VR 展馆</h3><div class="p-fields"><div class="p-field"><span class="p-label">项目概述</span><p class="p-text">在上海交通大学巴黎卓越工程师学院党建研究会实践部，与部员合作制作关于留法勤工俭学运动的 Unity 3D VR 展馆。</p></div><div class="p-field"><span class="p-label">我的具体工作</span><p class="p-text">使用 Unity 参与 3D VR 展馆开发，结合 3D 建模工具进行场景与内容搭建，与团队成员协作推进项目。</p></div><div class="p-field"><span class="p-label">个人职责</span><p class="p-text">作为实践部部长和成员参与项目开发与协作。</p></div><div class="p-field"><span class="p-label">知识应用</span><p class="p-text">了解了 Unity 与 3D 引擎的基本使用，积累了 VR 项目、3D 建模与团队协作经验。<span class="p-stack"><span class="chip">Unity</span><span class="chip">3D 引擎</span><span class="chip">VR</span><span class="chip">MagicaVoxel</span><span class="chip">团队协作</span></span></p></div></div></div></article></div>
+
+      <p class="project-empty" hidden><span data-language-content="zh">暂无展示的项目</span><span data-language-content="en" hidden>No projects to show yet.</span></p>
+      </div>
+    </section>
+    <section class="sec-wrap reveal" id="skills" aria-labelledby="skills-t">
+      <span class="sec-ghost" aria-hidden="true">04</span>
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title" id="skills-t">技术能力</h2><p class="sec-note">吃饭的家伙，大多还挺顺手</p></div>
+      <div class="skill-list">
+        <article class="skill-row">
+          <div class="skill-heading"><span>01 / BUILD</span><h3>编程与开发</h3>
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="8" width="38" height="30" rx="4"/><path d="M5 15h38M10 11.5h.1m4 0h.1M19 22l-5 4 5 4m10-8 5 4-5 4m-3-10-4 12"/></svg>
+          </div>
+          <div class="skill-detail">
+            <ul class="skill-points" data-language-content="zh"><li>掌握 <strong>C++ 与 Python</strong> 基础语法。</li><li>能使用 <strong>HTML、CSS、JavaScript</strong> 制作网站。</li><li>了解和使用过<strong>SQL</strong>。</li><li>能在不用AI辅助的情况下，使用API等辅助资料制作<strong>JavaScript游戏</strong>。</li></ul>
+            <ul class="skill-points" data-language-content="en" hidden><li>Know the fundamentals of <strong>C++ and Python</strong>.</li><li>Can build websites with <strong>HTML, CSS, and JavaScript</strong>.</li><li>Familiar with <strong>SQL</strong> and have used it.</li><li>Can create <strong>JavaScript games</strong> using APIs and reference materials without AI assistance.</li></ul>
+            <div class="skill-tags" aria-label="编程技能"><span>C++</span><span>Python</span><span>HTML / CSS / JS</span><span>SQL</span></div>
+          </div>
+        </article>
+        <article class="skill-row">
+          <div class="skill-heading"><span>02 / IMMERSIVE</span><h3>3D 与 VR</h3>
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m24 5 17 10v18L24 43 7 33V15L24 5Zm0 19 17-9M24 24 7 15m17 9v19M15 10l17 10"/></svg>
+          </div>
+          <div class="skill-detail"><ul class="skill-points" data-language-content="zh"><li>使用过 <strong>Unity</strong> 等 3D 引擎与 <strong>MagicaVoxel</strong> 等建模软件。</li><li>参与过 <a href="#project-campus" data-project-tab="campus"><strong>Unity 3D VR 展馆项目</strong></a>。</li><li>在无AI辅助的情况下制作过<strong>3D植物大战僵尸二创游戏</strong>。</li></ul><ul class="skill-points" data-language-content="en" hidden><li>Used 3D engines including <strong>Unity</strong> and modeling tools including <strong>MagicaVoxel</strong>.</li><li>Contributed to a <a href="#project-campus" data-project-tab="campus"><strong>Unity 3D VR exhibition project</strong></a>.</li><li>Created a <strong>3D Plants vs. Zombies fan game</strong> without AI assistance.</li></ul><div class="skill-tags" aria-label="3D 与 VR 技能"><span>Unity</span><span>3D 引擎</span><span>VR</span><span>MagicaVoxel</span></div></div>
+        </article>
+        <article class="skill-row">
+          <div class="skill-heading"><span>03 / DATA</span><h3>数据与机器学习</h3>
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 39h35M11 34v-8m8 8V19m9 15V23m9 11V12M9 19l10-7 9 4L39 6"/><circle cx="19" cy="12" r="2"/><circle cx="28" cy="16" r="2"/></svg>
+          </div>
+          <div class="skill-detail"><ul class="skill-points" data-language-content="zh"><li>了解 <a href="#project-research" data-project-tab="research"><strong>KNN、随机森林</strong></a>等经典机器学习算法。</li><li>参与过数据处理、分类实验与结果可视化。</li><li>曾获<a href="#honors" data-honor-tab="competition"><strong>MathorCup数学应用挑战赛——大数据竞赛</strong></a> · <strong>全国三等奖第67/2070名</strong>。</li><li>了解<strong>CNN、RNN、LSTM</strong>等经典神经网络。</li></ul>
+            <ul class="skill-points" data-language-content="en" hidden><li>Familiar with classical machine learning algorithms such as <a href="#project-research" data-project-tab="research"><strong>KNN and random forests</strong></a>.</li><li>Contributed to data processing, classification experiments, and visualization.</li><li>Won <strong>national third prize</strong> in the <a href="#honors" data-honor-tab="competition"><strong>MathorCup Mathematical Application Challenge — Big Data Competition</strong></a>, ranking <strong>67th of 2,070</strong>.</li><li>Familiar with classical neural networks including <strong>CNN, RNN, and LSTM</strong>.</li></ul>
+            <div class="skill-tags" aria-label="数据与机器学习技能"><span>KNN</span><span>随机森林</span><span>数据分析</span><span>可视化</span><span>CNN</span><span>RNN</span><span>LSTM</span></div></div>
+        </article>
+        <article class="skill-row">
+          <div class="skill-heading"><span>04 / WORKFLOW</span><h3>AI 与协作工具</h3>
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="16" y="16" width="16" height="16" rx="4"/><path d="M24 16V9m0 23v7M16 24H9m23 0h7"/><circle cx="24" cy="6" r="3"/><circle cx="24" cy="42" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="42" cy="24" r="3"/><path d="m21 24 2 2 4-5"/></svg>
+          </div>
+          <div class="skill-detail"><ul class="skill-points" data-language-content="zh"><li>了解 <strong>Git 与 GitHub</strong> 的基本用法，可使用 <strong>AI Agent Harness</strong> 辅助编程。</li><li>了解<a href="#project-koloyaaa-academic-translation-toolkit" data-project-tab="opensource"><strong>MCP、Skill</strong>等工具，并会使用乃至创作</a>。</li><li>使用过<strong>ChatGPT、Claude、DeepSeek、Qwen、Kimi</strong>等多款 AI 及其 <strong>API</strong>，并学习 <a href="#project-koloyaaa-academic-translation-toolkit" data-project-tab="opensource"><strong>Prompt Engineering 与 Context Management</strong></a>。</li></ul><ul class="skill-points" data-language-content="en" hidden><li>Familiar with <strong>Git and GitHub</strong> fundamentals and able to use <strong>AI Agent Harness</strong> for coding.</li><li>Familiar with <a href="#project-koloyaaa-academic-translation-toolkit" data-project-tab="opensource"><strong>MCP and Skills</strong>, including using and creating them</a>.</li><li>Experienced with <strong>ChatGPT, Claude, DeepSeek, Qwen, Kimi</strong>, and their <strong>APIs</strong>, and studied <a href="#project-koloyaaa-academic-translation-toolkit" data-project-tab="opensource"><strong>prompt engineering and context management</strong></a>.</li></ul><div class="skill-tags" aria-label="AI 与协作工具"><span>Git / GitHub</span><span>AI Agent</span><span>LLM API</span><span>Prompt Engineering</span></div></div>
+        </article>
+        <article class="skill-row">
+          <div class="skill-heading"><span>05 / DESIGN</span><h3>审美和设计能力</h3>
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m8 35 20-24 8 7-20 24-9 1 1-8Zm20-24 4-5 8 7-4 5M8 35l8 7m-3-3 3-3M7 17l7-3m-3-6 3 6m24 14 5 3"/></svg>
+          </div>
+          <div class="skill-detail">
+            <ul class="skill-points" data-language-content="zh">
+              <li>会使用<strong>Pixso、Canva</strong>等主流图文编辑工具设计和排版。</li>
+              <li>会使用<strong>WPS Office / Microsoft Office </strong>(Word / PPT / Excel) 。</li>
+              <li>会使用<strong>LaTeX 和 Markdown</strong>撰写技术文档。</li>
+            </ul>
+            <ul class="skill-points" data-language-content="en" hidden>
+              <li>Use popular visual editing tools such as <strong>Pixso and Canva</strong> for design and layout.</li>
+              <li>Use <strong>WPS Office and Microsoft Office</strong>, including Word, PowerPoint and Excel.</li>
+              <li>Use <strong>LaTeX and Markdown</strong> to write technical documents.</li>
+            </ul>
+            <div class="skill-tags" aria-label="审美和设计能力"><span>Pixso</span><span>Canva</span><span>WPS Office</span><span>Microsoft Office</span><span>LaTeX</span><span>Markdown</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="sec-wrap reveal" id="edu" aria-labelledby="edu-t">
+      <span class="sec-ghost" aria-hidden="true">05</span>
+      <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title" id="edu-t">教育背景</h2><p class="sec-note">那些年读的书，都长成了现在的我</p></div>
+      <div class="education-columns">
+        <article class="education-column"><h3><span data-language-content="zh">学历</span><span data-language-content="en" hidden>Degree</span></h3>
+          <p data-language-content="zh">上海交通大学 · 信息工程本科（在读） · 辅修法语<span class="education-note">2025.08-2029.06（预计）</span>本硕连读，硕士预计2.5年</p>
+          <p class="education-degree" data-language-content="en" hidden>
+            <span class="education-school">Shanghai Jiao Tong University</span>
+            <span>Undergraduate in Information Engineering</span>
+            <span>Minor in French</span>
+            <small class="education-note">Aug 2025 – Jun 2029 (expected)</small>
+            <span>Combined bachelor’s and master’s program</span>
+            <small class="education-note">Expected master’s duration: 2.5 years</small>
+          </p>
+        </article>
+        <article class="education-column"><h3><span data-language-content="zh">课业成绩</span><span data-language-content="en" hidden>Academic results</span></h3>
+          <p data-language-content="zh"><span class="education-result">大一专业排名<strong>11</strong></span><span class="education-result">含AI课程在内的<strong>5</strong>门核心课程满绩</span><span class="education-result"><strong>5</strong>门课程接近满绩点</span></p>
+          <p data-language-content="en" hidden><span class="education-result">First-year major rank: <strong>11</strong></span><span class="education-result">Full grade points in <strong>5</strong> core courses, including Fundamentals of Artificial Intelligence</span><span class="education-result">Near-full grade points in <strong>5</strong> courses</span></p>
+        </article>
+        <article class="education-column"><h3><span data-language-content="zh">语言能力</span><span data-language-content="en" hidden>Languages</span></h3>
+          <p data-language-content="zh"><span class="education-result">第一外语：法语 · DELF B2 +</span><span class="education-result">第二外语：英语 · CET - 4</span></p>
+          <p data-language-content="en" hidden><span class="education-result">French (DELF B2+)</span><span class="education-result">English (CET-4)</span></p>
+        </article>
+      </div>
+    </section>
+    <section class="sec-wrap reveal" id="honors" aria-labelledby="honors-t">
+      <span class="sec-ghost" aria-hidden="true">06</span>
+      <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title" id="honors-t">荣誉成果</h2><p class="sec-note">一点点小成就统计</p></div>
+      <div class="honor-tabs" role="tablist" aria-label="荣誉成果">
+        <button type="button" role="tab" id="tab-competition" aria-controls="panel-competition" aria-selected="true" tabindex="0"><span data-language-content="zh">赛事获奖</span><span data-language-content="en" hidden>Competition awards</span></button>
+        <button type="button" role="tab" id="tab-scholarship" aria-controls="panel-scholarship" aria-selected="false" tabindex="-1"><span data-language-content="zh">奖学金</span><span data-language-content="en" hidden>Scholarships</span></button>
+        <button type="button" role="tab" id="tab-opensource" aria-controls="panel-opensource" aria-selected="false" tabindex="-1"><span data-language-content="zh">开源贡献</span><span data-language-content="en" hidden>Open-source contributions</span></button>
+        <button type="button" role="tab" id="tab-innovation" aria-controls="panel-innovation" aria-selected="false" tabindex="-1"><span data-language-content="zh">科创活动</span><span data-language-content="en" hidden>Innovation activities</span></button>
+        <button type="button" role="tab" id="tab-achievements" aria-controls="panel-achievements" aria-selected="false" tabindex="-1"><span data-language-content="zh">先进事迹</span><span data-language-content="en" hidden>Distinguished achievements</span></button>
+      </div>
+      <div class="honor-panel" role="tabpanel" id="panel-competition" aria-labelledby="tab-competition" tabindex="0">
+        <ul class="timeline">
+          <li class="tl-item">
+            <div class="tl-title award-title">
+              <div><span data-language-content="zh"><strong>“策联杯”数学建模精英联赛</strong> · 二等奖第2名</span><span data-language-content="en" hidden><strong>Celian Cup Mathematical Modeling Elite League</strong><span class="award-result">2nd in the Second Prize category</span></span></div>
+              <small class="award-percent">≈2%</small>
+            </div>
+            <div class="tl-note"><span data-language-content="zh">上海交通大学、电子科技大学、东南大学、国防科技大学、华中科技大学、同济大学、浙江大学、中南大学联合举办</span><span data-language-content="en" hidden>Jointly organized by Shanghai Jiao Tong University, University of Electronic Science and Technology of China, Southeast University, National University of Defense Technology, Huazhong University of Science and Technology, Tongji University, Zhejiang University, and Central South University.</span></div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-title award-title">
+              <div><span data-language-content="zh"><strong>“高教社杯”全国大学生数学建模竞赛</strong> · 上海赛区二等奖</span><span data-language-content="en" hidden><strong>Higher Education Press Cup National Mathematical Modeling Contest</strong><span class="award-result">Shanghai Division Second Prize</span></span></div>
+              <small class="award-percent">≈10%</small>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-title award-title">
+              <div><span data-language-content="zh"><strong>“AI+信息素养”大赛</strong> · 上海交通大学第一名</span><span data-language-content="en" hidden><strong>AI+ Information Literacy Competition</strong><span class="award-result">1st at Shanghai Jiao Tong University</span></span></div>
+              <small class="award-percent">&lt;1%</small>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-title award-title">
+              <div><span data-language-content="zh"><strong>“AI+信息素养”大赛(团体赛)</strong> · 上海交通大学第五名、上海赛区二等奖第9名</span><span data-language-content="en" hidden><strong>AI+ Information Literacy Competition (Team Competition)</strong><span class="award-result">5th at Shanghai Jiao Tong University, 9th in the Shanghai Division Second Prize category</span></span></div>
+              <small class="award-percent">&lt;2%</small>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-title award-title">
+              <div><span data-language-content="zh"><strong>MathorCup数学应用挑战赛——大数据竞赛</strong> · 全国三等奖</span><span data-language-content="en" hidden><strong>MathorCup Mathematical Application Challenge — Big Data Competition</strong><span class="award-result">National Third Prize</span></span></div>
+              <small class="award-percent" data-language-content="zh">第67/2070名</small><small class="award-percent" data-language-content="en" hidden>67/2070</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="honor-panel" role="tabpanel" id="panel-scholarship" aria-labelledby="tab-scholarship" tabindex="0" hidden>
+        <ul class="timeline"><li class="tl-item"><div class="tl-title"><span data-language-content="zh">上海交通大学本科生优秀奖学金</span><span data-language-content="en" hidden>SJTU Undergraduate Excellence Scholarship</span></div><div class="tl-note"><span data-language-content="zh">2026年获评</span><span data-language-content="en" hidden>Awarded in 2026</span></div></li></ul>
+        <p class="honor-footnote"><small data-language-content="zh">上海交通大学实行奖学金不兼得原则，每学年只能获得不兼得名单内的一个奖学金</small><small data-language-content="en" hidden>Shanghai Jiao Tong University does not allow multiple scholarships on its mutually exclusive list. Students may receive only one from that list per academic year.</small></p>
+      </div>
+      <div class="honor-panel" role="tabpanel" id="panel-opensource" aria-labelledby="tab-opensource" tabindex="0" hidden><p class="honor-empty"><span data-language-content="zh">暂无展示的开源贡献</span><span data-language-content="en" hidden>No open-source contributions listed yet</span></p></div>
+      <div class="honor-panel" role="tabpanel" id="panel-innovation" aria-labelledby="tab-innovation" tabindex="0" hidden>
+        <ul class="timeline">
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">加入上海交通大学本科生科研计划国家级项目组</span><span data-language-content="en" hidden>Joined a national-level research team under the SJTU Undergraduate Research Program</span></div><div class="tl-note"><span data-language-content="zh">项目正在开展中</span><span data-language-content="en" hidden>Project in progress</span></div></li>
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">加入上海交通大学巴黎卓越工程师学院科创中心，担任干事</span><span data-language-content="en" hidden>Joined the Innovation Center at the Paris Elite Institute of Technology, SJTU, as an officer</span></div></li>
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">曾在美国大学生数学建模竞赛五校联合培训营中担任赛题主讲</span><span data-language-content="en" hidden>Served as a problem presenter at a joint five-university training camp for the Mathematical Contest in Modeling</span></div></li>
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">在上海交通大学大学生创新实践计划项目（面向多智能体系统的安全评测框架）中担任第一主持人</span><span data-language-content="en" hidden>Lead student investigator of the SJTU Undergraduate Innovation Practice Program project “A Safety Evaluation Framework for Multi-Agent Systems”</span></div><div class="tl-note"><span data-language-content="zh">项目正在开展中</span><span data-language-content="en" hidden>Project in progress</span></div></li>
+        </ul>
+      </div>
+      <div class="honor-panel" role="tabpanel" id="panel-achievements" aria-labelledby="tab-achievements" tabindex="0" hidden>
+        <ul class="timeline" id="timeline">
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">2026年上海交通大学三好学生（&lt;3%）</span><span data-language-content="en" hidden>2026 SJTU Merit Student (&lt;3%)</span></div></li>
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">“青马工程”优秀学员</span><span data-language-content="en" hidden>Outstanding participant, Qingma Project</span></div></li>
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">连续2年作为学生代表出席学院学生代表大会</span><span data-language-content="en" hidden>Attended the school’s student congress as a representative for two consecutive years</span></div></li>
+          <li class="tl-item"><div class="tl-title"><span data-language-content="zh">实践部优秀干事</span><span data-language-content="en" hidden>Outstanding Officer, Practice Department</span></div></li>
+        </ul>
+      </div>
+    </section>
+    <section class="sec-wrap reveal" id="experience" aria-labelledby="experience-t">
+      <span class="sec-ghost" aria-hidden="true">07</span>
+      <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title" id="experience-t">胜任力</h2><p class="sec-note">走过的路，都算数</p></div>
+      <ul class="timeline">
+        <li class="tl-item"><div class="tl-title"><span data-language-content="zh">担任班级<strong>学习委员、宣传委员</strong></span><span data-language-content="en" hidden>Served as class <strong>academic and publicity representative</strong></span></div></li>
+        <li class="tl-item"><div class="tl-title"><span data-language-content="zh">党建研究会实践部<a href="#honors" data-honor-tab="achievements"><strong>优秀干事</strong></a></span><span data-language-content="en" hidden><a href="#honors" data-honor-tab="achievements"><strong>Outstanding Officer</strong></a>, Practice Department</span></div></li>
+        <li class="tl-item"><div class="tl-title"><span data-language-content="zh">作为党建研究会<strong>实践部部长</strong>参与部门工作与项目协作。部门主要工作是学院主题<a href="#project-campus" data-project-tab="campus"><strong>3D VR展馆开发</strong></a>。</span><span data-language-content="en" hidden>As <strong>Head of the Practice Department</strong>, coordinated departmental work and projects. The department primarily develops themed <a href="#project-campus" data-project-tab="campus"><strong>3D VR exhibitions</strong></a> for the institute.</span></div></li>
+        <li class="tl-item"><div class="tl-title"><span data-language-content="zh">担任学院<strong>科创中心干事</strong></span><span data-language-content="en" hidden>Served as an officer at the institute’s <strong>Innovation Center</strong></span></div></li>
+        <li class="tl-item"><div class="tl-title"><span data-language-content="zh"><strong>连续2次</strong>作为学生代表出席<a href="#honors" data-honor-tab="achievements"><strong>学院学生代表大会</strong></a></span><span data-language-content="en" hidden>Attended the institute’s <a href="#honors" data-honor-tab="achievements"><strong>student congress</strong></a> as a representative twice consecutively</span></div></li>
+        <li class="tl-item"><div class="tl-title"><span data-language-content="zh">上海交通大学大学生创新实践计划项目（<a href="#honors" data-honor-tab="innovation"><strong>面向多智能体系统的安全评测框架</strong></a>）<strong>第一主持人</strong></span><span data-language-content="en" hidden><strong>Lead student investigator</strong> of the SJTU Undergraduate Innovation Practice Program project “<a href="#honors" data-honor-tab="innovation"><strong>A Safety Evaluation Framework for Multi-Agent Systems</strong></a>”</span></div></li>
+      </ul>
+    </section>
+    <section class="sec-wrap reveal" id="contact" aria-labelledby="contact-t">
+      <div class="sec-head"><h2 class="sec-title" id="contact-t">联系方式</h2><p class="sec-note">欢迎联系，交流机会与项目</p></div>
+      <div class="contact-wrap">
+        <a class="contact-mailto" href="https://github.com/Koloyaaa" target="_blank" rel="noopener noreferrer">GitHub · @Koloyaaa ↗</a>
+        <a class="contact-mailto" href="mailto:leowee2007@outlook.com"><span data-language-content="zh">邮箱</span><span data-language-content="en" hidden>Email</span> · leowee2007@outlook.com ↗</a>
+        <a class="contact-mailto" href="https://x.com/leowee2007" target="_blank" rel="noopener noreferrer">X · @leowee2007 ↗</a>
+        <button type="button" class="contact-resume" id="resume-download"><span data-language-content="zh">下载简历 ↓</span><span data-language-content="en" hidden>Download résumé ↓</span></button>
+      </div>
+      <div class="contact-toast" id="resume-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <footer class="reveal">
+      <div class="foot-inner" id="footer"><span>© 2026 Léo WEE</span><span class="foot-slogan">Built with care</span></div>
+    </footer>
+  </main>
+</div>
+<script src="js/content.js?v=27"></script>
+<script src="js/theme.js"></script>
+<script src="js/interactions.js?v=3"></script>
+<script src="js/effects.js"></script>
+<script src="js/init.js"></script>
+<script src="js/i18n.js?v=15"></script>
+<script src="js/typewriter.js?v=3"></script>
+<script src="js/cover-transition.js?v=2"></script>
+<script src="js/wheel.js"></script>
+<script src="js/honor-tabs.js?v=3"></script>
+<script src="js/open-source-projects.js?v=12"></script>
+<script src="js/project-media.js?v=1"></script>
+<script src="js/project-tabs.js?v=28"></script>
+<script src="js/resume-toast.js?v=2"></script>
+<script src="js/cursor-opening.js?v=23"></script>
+<script src="js/scroll-drawing.js?v=14"></script>
+
+</body></html>

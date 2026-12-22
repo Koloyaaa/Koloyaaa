@@ -1,0 +1,3 @@
+﻿Huiwen Mincho v1.0 (汇文明朝体)
+Source: https://github.com/cntrump/imitation_typeface_fonts
+The source repository attributes the font to 特里王 and reproduces the font's permission statement: free use for printing, display and embedding; redistribution permitted; the font file must not be sold on its own. The original, unmodified font is included here.
