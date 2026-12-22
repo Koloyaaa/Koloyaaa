@@ -19,8 +19,8 @@
   function renderRepos(projects) {
     repoList.replaceChildren();
     projects.forEach(snapshot => {
-      const stats = repositoryStats[snapshot.name] || {};
-      const repo = { ...snapshot, stars: stats.stars ?? snapshot.stars, forks: stats.forks ?? snapshot.forks };
+      const latestStats = repositoryStats[snapshot.name] || {};
+      const repo = { ...snapshot, stars: latestStats.stars ?? snapshot.stars, forks: latestStats.forks ?? snapshot.forks };
       if (!repo.name || !Number.isFinite(repo.stars) || repo.stars < 30 || !['Author', 'Contributor'].includes(repo.role)) return;
       const chinese = document.documentElement.lang.startsWith('zh');
       const card = document.createElement('article'); card.className = 'p-card repo-card visible';
@@ -59,7 +59,7 @@
         if (index === 1 && repo.pullRequests?.length) {
           const contributions = document.createElement('ul'); contributions.className = 'repo-contributions';
           repo.pullRequests.forEach(snapshotPr => {
-            const pr = { ...snapshotPr, ...stats.pullRequests?.[snapshotPr.number] };
+            const pr = { ...snapshotPr, ...latestStats.pullRequests?.[snapshotPr.number] };
             const item = document.createElement('li'); item.className = 'repo-contribution';
             const reference = document.createElement('a'); reference.className = 'repo-pr-link'; reference.href = 'https://github.com/' + repo.name + '/pull/' + pr.number; reference.target = '_blank'; reference.rel = 'noopener noreferrer'; reference.textContent = 'PR #' + pr.number;
             if (pr.status === 'draft') reference.textContent += chinese ? '（草稿）' : ' (draft)';
