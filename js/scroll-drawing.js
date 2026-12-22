@@ -5,15 +5,13 @@
     '.left-col .side-nav a', '.left-col .hero-foot a',
     '.sec-head > .sec-num', '.sec-head > .sec-title', '.sec-head > .sec-note',
     '#about .about-copy p',
-    '.intent-card > .intent-label', '.intent-card > p',
-    '#projects .p-card', '.p-body > .p-num', '.p-body > .p-title', '.repo-header', '.p-field > .p-label', '.p-field > .p-text',
-    '.repo-demo', '.p-stack',
-    '.skill-heading > span', '.skill-heading > h3', '.skill-heading > .skill-icon',
-    '.skill-points > li', '.skill-tags > span',
-    '.education-column > h3', '.education-column > p',
-    '.honor-tabs > button', '.honor-panel .tl-title', '.honor-panel .tl-note',
-    '.honor-footnote', '.honor-empty', '#experience .tl-title', '#experience .tl-note',
-    '.contact-wrap > a', '.contact-wrap > button', '.foot-inner > span'
+    '.intent-card',
+    '#projects .p-card', '.p-body > .p-title', '.repo-header', '#projects .p-field',
+    '.repo-demo', '.p-body > .p-stack',
+    '.skill-row', '.education-column',
+    '.honor-tabs > button', '.project-tabs > button', '.honor-panel .tl-item',
+    '.honor-footnote', '.honor-empty', '#experience .tl-item',
+    '.contact-wrap', '.foot-inner > span'
   ].join(',');
   const getTargets = () => [...document.querySelectorAll(selector)];
 
@@ -59,7 +57,7 @@
       if (parent.classList.contains('reveal')) parent.classList.add('visible');
     }
     const card = element.matches('.p-card');
-    const trail = document.createElementNS(namespace, card ? 'rect' : 'path');
+    const trail = document.createElementNS(namespace, 'rect');
     trail.setAttribute('class', 'scroll-drawing-trail');
     const cursor = document.createElement('div');
     cursor.className = 'scroll-drawing-cursor';
@@ -76,8 +74,9 @@
     const imageLink = element.matches('.repo-demo') ? element.querySelector('.repo-demo-stage > a') : null;
     const surface = imageLink || element;
     const originalClip = surface.style.clipPath;
+    const radius = parseFloat(getComputedStyle(surface).borderTopLeftRadius) || 0;
+    trail.setAttribute('rx', radius);
     if (card) {
-      trail.setAttribute('rx', parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0);
       element.classList.add('is-drawing-card');
     } else {
       surface.style.clipPath = 'inset(-4px 100% -4px -4px)';
@@ -97,13 +96,13 @@
       const rect = drawing.surface.getBoundingClientRect();
       const progress = clamp((now - drawing.start) / drawing.duration);
       if (!element.isConnected || !visible(rect) || progress >= 1) { finish(element); return; }
+      const { trail, cursor } = drawing;
+      trail.setAttribute('x', rect.left + .75);
+      trail.setAttribute('y', rect.top + .75);
+      trail.setAttribute('width', Math.max(0, rect.width - 1.5));
+      trail.setAttribute('height', Math.max(0, rect.height - 1.5));
+      const length = trail.getTotalLength();
       if (drawing.card) {
-        const { trail, cursor } = drawing;
-        trail.setAttribute('x', rect.left + .75);
-        trail.setAttribute('y', rect.top + .75);
-        trail.setAttribute('width', Math.max(0, rect.width - 1.5));
-        trail.setAttribute('height', Math.max(0, rect.height - 1.5));
-        const length = trail.getTotalLength();
         const point = trail.getPointAtLength(length * progress);
         trail.style.strokeDasharray = `${length} ${length}`;
         trail.style.strokeDashoffset = length * (1 - progress);
@@ -119,11 +118,10 @@
       const ease = t => 1 - Math.pow(1 - t, 3);
       let x = rect.left + drawing.side * 130 * (1 - ease(enter));
       let y = rect.top + 65 * (1 - ease(enter));
-      const perimeter = 2 * (rect.width + rect.height);
       if (progress >= 0.22 && progress < 0.58) {
-        const distance = perimeter * frameProgress;
-        x = rect.left + Math.min(distance, rect.width) - Math.min(rect.width, Math.max(0, distance - rect.width - rect.height));
-        y = rect.top + Math.min(rect.height, Math.max(0, distance - rect.width)) - Math.max(0, distance - 2 * rect.width - rect.height);
+        const point = trail.getPointAtLength(length * frameProgress);
+        x = point.x;
+        y = point.y;
       } else if (progress >= 0.58) {
         x = rect.left + rect.width * revealProgress;
         y = rect.top + rect.height / 2;
@@ -131,9 +129,8 @@
       const opacity = Math.min(1, progress / 0.12, (1 - progress) / 0.12);
       drawing.cursor.style.transform = `translate(${x}px, ${y}px)`;
       drawing.cursor.style.opacity = opacity;
-      drawing.trail.setAttribute('d', `M${rect.left},${rect.top} h${rect.width} v${rect.height} h${-rect.width} Z`);
-      drawing.trail.style.strokeDasharray = `${perimeter} ${perimeter}`;
-      drawing.trail.style.strokeDashoffset = perimeter * (1 - frameProgress);
+      trail.style.strokeDasharray = `${length} ${length}`;
+      trail.style.strokeDashoffset = length * (1 - frameProgress);
       drawing.trail.style.opacity = opacity * 0.8;
       drawing.label.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
       drawing.label.style.transform = `translate(${rect.left}px, ${rect.bottom}px)`;
@@ -142,11 +139,11 @@
     if (active.size) frame = requestAnimationFrame(paint);
   }
 
-  function scan(projectChanged = false) {
+  function scan(panelChanged = false) {
     const y = scrollY;
     const direction = Math.sign(y - lastY);
     lastY = y;
-    if (direction < 0 && !projectChanged) finishAll();
+    if (direction < 0 && !panelChanged) finishAll();
     const entering = [];
     getTargets().forEach(element => {
       const rect = element.getBoundingClientRect();
@@ -154,7 +151,7 @@
       if (!current) finish(element);
       if (rect.width <= 0 || rect.height <= 0) return;
       if (current && !visited.has(element)) {
-        const shouldDraw = direction > 0 || (projectChanged && element.closest('#project-panel'));
+        const shouldDraw = direction > 0 || (panelChanged && element.closest('#project-panel, .honor-panel'));
         if (shouldDraw && enabled() && !element.contains(document.activeElement)) {
           entering.push({ element, top: rect.top, left: rect.left });
         }
@@ -186,10 +183,10 @@
   function scheduleScan() {
     if (!scanFrame) scanFrame = requestAnimationFrame(() => { scanFrame = 0; scan(); });
   }
-  // A tab can mount a card without moving the viewport.
+  // Switching tabs can expose rows without moving the viewport.
   const observer = new MutationObserver(records => {
     if (!records.some(record => record.type === 'attributes'
-      ? record.target.matches('.p-card, .repo-list')
+      ? record.target.matches('.p-card, .repo-list, .honor-panel')
       :
       [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 &&
         (node.matches?.('.repo-list, .repo-card') || node.querySelector?.('.repo-card'))))) return;
@@ -198,6 +195,7 @@
   });
   const projectPanel = document.getElementById('project-panel');
   if (projectPanel) observer.observe(projectPanel, { childList: true, subtree: true, attributeFilter: ['hidden'] });
+  document.querySelectorAll('.honor-panel').forEach(panel => observer.observe(panel, { attributeFilter: ['hidden'] }));
   addEventListener('scroll', scheduleScan, { passive: true });
   addEventListener('resize', () => { finishAll(); scheduleScan(); });
   motion.addEventListener('change', finishAll);
