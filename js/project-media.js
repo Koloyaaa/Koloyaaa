@@ -4,7 +4,7 @@
     'EverMind-AI/Raven': ['https://github.com/user-attachments/assets/d2c5c9f5-9f9e-4674-9962-e3188bd8c5d9', 'Raven Web 界面与任务面板', 'Raven Web interface and task panel'],
     'Cygnux-Labs/Tracekit': ['https://raw.githubusercontent.com/Cygnux-Labs/Tracekit/main/docs/demo/viewer.png', 'Tracekit 追踪记录查看界面', 'Tracekit trace viewer'],
     'Koloyaaa/academic-translation-toolkit': ['https://raw.githubusercontent.com/Koloyaaa/academic-translation-toolkit/main/assets/showcase/thermodynamics-reader-overview.png', '翻译资料阅读器界面', 'Translated-document reader'],
-    'iammrduncan/thermite': ['https://raw.githubusercontent.com/iammrduncan/thermite/main/docs/_site/src/assets/screenshots/run.webp', '实验运行仪表盘', 'Experiment run dashboard'],
+    'iammrduncan/thermite': ['https://usethermite.com/media/desktop-light.png', 'Thermite 实验运行和评估结果界面', 'Thermite experiment run and evaluation results'],
     'Feeesack/codex-maid-widget': ['https://raw.githubusercontent.com/Feeesack/codex-maid-widget/main/docs/screenshots/release-0.3.48-quota.png', '桌面组件演示界面', 'Desktop widget demonstration'],
     'Koloyaaa/DaFeiYu': ['https://raw.githubusercontent.com/Koloyaaa/DaFeiYu/main/docs/gameplay-screenshot.png', '大肥鱼游戏画面', 'DaFeiYu gameplay']
   };
@@ -13,8 +13,7 @@
       ['https://raw.githubusercontent.com/Koloyaaa/academic-translation-toolkit/main/assets/showcase/math-and-reading-progress.png', '数学公式与阅读进度', 'Mathematical formulas and reading progress']
     ],
     'iammrduncan/thermite': [
-      ['https://raw.githubusercontent.com/iammrduncan/thermite/main/docs/_site/src/assets/screenshots/experiments.webp', '实验列表', 'Experiments'],
-      ['https://raw.githubusercontent.com/iammrduncan/thermite/main/docs/_site/src/assets/screenshots/overview.webp', '项目总览', 'Overview']
+      ['https://usethermite.com/media/phone-light.png', 'Thermite 手机端实验运行摘要', 'Thermite mobile experiment run summary']
     ],
     'Cygnux-Labs/Tracekit': [
       ['https://raw.githubusercontent.com/Cygnux-Labs/Tracekit/main/docs/viewer/1.5/overview.png', 'Tracekit 总览', 'Tracekit overview']
