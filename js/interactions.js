@@ -15,27 +15,21 @@ const clampN = (v, min, max) => Math.min(max, Math.max(min, v));
 const secOrder = ['about', 'intent', 'projects', 'skills', 'edu', 'honors', 'experience'];
 const navLinks = document.querySelectorAll('#side-nav a');
 const discLinks = document.querySelectorAll('.cover-disc .disc-link');
-let secTop = [];
-function cacheSecTops() {
-  secTop = secOrder.map(id => {
-    const el = document.getElementById(id);
-    return el.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0);
+const navSections = secOrder.map(id => document.getElementById(id));
+function updateNav() {
+  const probe = window.innerHeight * 0.38;
+  let idx = 0;
+  navSections.forEach((section, i) => {
+    if (section && section.getBoundingClientRect().top <= probe) idx = i;
+  });
+  [...navLinks, ...discLinks].forEach(link => {
+    const active = link.hash === '#' + secOrder[idx];
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 }
-function updateNav() {
-  if (!secTop.length) return;
-  const sy = window.scrollY || document.documentElement.scrollTop || 0;
-  let idx = 0;
-  if (sy >= 60) {
-    const probe = sy + window.innerHeight * 0.38;
-    for (let i = 0; i < secTop.length; i++) if (secTop[i] <= probe) idx = i;
-  }
-  navLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
-  discLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
-}
-cacheSecTops();
 updateNav();
-window.addEventListener('resize', () => { cacheSecTops(); });
 
 const glow = document.getElementById('cursor-glow');
 let gx = 0, gy = 0, cx = 0, cy = 0, ticking = false;
@@ -93,6 +87,13 @@ function requestTick() {
 }
 window.addEventListener('scroll', requestTick, { passive: true });
 window.addEventListener('resize', requestTick);
+document.addEventListener('languagechange', requestTick);
+if ('ResizeObserver' in window) {
+  const layoutObserver = new ResizeObserver(requestTick);
+  const content = document.querySelector('.right-col');
+  if (content) layoutObserver.observe(content);
+  navSections.forEach(section => { if (section) layoutObserver.observe(section); });
+}
 doTick();
 
 if (!reduceMotion) {
