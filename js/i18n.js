@@ -24,6 +24,11 @@
     '了解 Git 与 GitHub 的基本用法，可使用 AI Agent Harness 辅助编程；了解MCP、Skill等工具，并会使用乃至创作；使用过ChatGPT、Claude、DeepSeek、Qwen、Kimi等多款 AI 及其 API，并学习 Prompt Engineering 与 Context Management。':'Familiar with Git and GitHub fundamentals and able to use AI Agent Harness for coding. Familiar with tools such as MCP and Skills, including using and creating them. Experienced with ChatGPT, Claude, DeepSeek, Qwen, Kimi, and their APIs; studied prompt engineering and context management.',
     '3D 引擎':'3D engines', '随机森林':'Random forest', '数据分析':'Data analysis', '可视化':'Visualization', '团队协作':'Teamwork',
     '项目概述':'Overview', '我的具体工作':'My work', '个人职责':'Role', '知识应用':'What I learned',
+    '怪物快递':'Monster Express', '闭源，未上架':'Closed source · Not released', '3D 场景':'3D environments', '关卡设计':'Level design',
+    '一款以怪物与货物协同配送为主题的 3D 物流解谜游戏。玩家在咕噜港规划传送带、怪物岗位与货物发车顺序，将物资送达目的地并让怪物安全回收。游戏按四个章节展开，共创作品获得':'A 3D logistics puzzle game in which players plan conveyor belts, monster workstations and cargo dispatch in Gulu Harbor, delivering goods and bringing the monsters home safely. The game spans four chapters and received ',
+    '上海交大×网易雷火游戏设计比赛第三名（铜奖）':'third place (Bronze Award) in the SJTU × NetEase Leihuo Game Design Competition',
+    '与团队共同参与游戏设计与 Unity 开发，围绕关卡剧情与对话、配送货物表现、选关和关卡界面、场景转场及游戏体验进行制作与完善。':'Collaborated on game design and Unity development, improving level stories and dialogue, cargo visuals, level selection and interfaces, scene transitions, and the gameplay experience.',
+    '在游戏项目中运用 Unity、C#、交互设计与关卡规划知识，结合 3D 场景、剧情和界面开展团队协作与调试。':'Applied Unity, C#, interaction design, and level planning while collaborating on and debugging 3D environments, narrative, and interfaces.',
     '植物大战僵尸：暗夜棋盘':'Plants vs. Zombies: Night Chessboard',
     '基于植物大战僵尸的 3D 二创地图，包含植物与僵尸对战、阳光资源和教程等玩法。2022 年完成，无 AI 辅助。':'A 3D fan-made Plants vs. Zombies map featuring plant-versus-zombie battles, sun resources and tutorials. Completed in 2022 without AI assistance.',
     '参与游戏地图与 JavaScript 脚本开发，围绕植物、僵尸、玩家交互和游戏规则进行实现与调整。':'Contributed to the game map and JavaScript scripts, implementing and adjusting plants, zombies, player interactions and game rules.',
@@ -93,6 +98,7 @@
     }
     document.getElementById('theme-toggle').setAttribute('aria-label', language === 'en' ? 'Toggle dark mode' : '切换深色模式');
     document.getElementById('anim-toggle').setAttribute('aria-label', language === 'en' ? 'Toggle animation' : '切换动画');
+    [button, document.getElementById('theme-toggle'), document.getElementById('anim-toggle')].forEach(control => { control.title = control.getAttribute('aria-label'); });
     document.querySelector('.cover').setAttribute('aria-label', language === 'en' ? 'Welcome' : '首页封面');
     document.getElementById('hero').setAttribute('aria-label', language === 'en' ? 'Profile' : '个人简介');
     document.querySelector('.cover-index').setAttribute('aria-label', language === 'en' ? 'Explore sections' : '栏目导航');

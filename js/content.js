@@ -36,6 +36,15 @@ const USER_DATA = {
       duty: "作为实践部部长和成员参与项目开发与协作。",
       knowledge: "了解了 Unity 与 3D 引擎的基本使用，积累了 VR 项目、3D 建模与团队协作经验。",
       tech: ["Unity", "3D 引擎", "VR", "MagicaVoxel", "团队协作"]
+    },
+    {
+      category: 'games',
+      title: '怪物快递',
+      status: '闭源，未上架',
+      overview: '一款以怪物与货物协同配送为主题的 3D 物流解谜游戏。玩家在咕噜港规划传送带、怪物岗位与货物发车顺序，将物资送达目的地并让怪物安全回收。游戏按四个章节展开，共创作品获得<a href="#honors" data-honor-tab="competition"><strong>上海交大×网易雷火游戏设计比赛第三名（铜奖）</strong></a>。',
+      work: '与团队共同参与游戏设计与 Unity 开发，围绕关卡剧情与对话、配送货物表现、选关和关卡界面、场景转场及游戏体验进行制作与完善。',
+      knowledge: '在游戏项目中运用 Unity、C#、交互设计与关卡规划知识，结合 3D 场景、剧情和界面开展团队协作与调试。',
+      tech: ['Unity', 'C#', '3D 场景', '关卡设计', 'UI', '团队协作']
     }
   ],
   nav: [
@@ -114,6 +123,7 @@ function renderProjects() {
       '<article id="project-' + p.category + '" data-project-category="' + p.category + '" class="p-card reveal ' + (pi % 2 === 0 ? 'card-l' : 'card-r') + '">' +
         '<div class="p-body">' +
           '<h3 class="p-title">' + p.title + '</h3>' +
+          (p.status ? '<p class="project-status">' + p.status + '</p>' : '') +
           '<div class="p-fields">' +
             '<div class="p-field"><span class="p-label">项目概述</span><p class="p-text">' + p.overview + '</p></div>' +
             '<div class="p-field"><span class="p-label">我的具体工作</span><p class="p-text">' + p.work + '</p></div>' +

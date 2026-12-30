@@ -43,6 +43,7 @@
 #projects .repo-header .repo-stat--forks, #projects .repo-header .repo-stat--stars { gap: 6px; border: 0; padding: 2px 0; background: transparent; color: var(--accent); font-size: .9rem; }
 .repo-fork-icon { display: block; width: 18px; height: 18px; flex: none; }
 #projects .repo-header .repo-stat--role { background: var(--page-blue); color: var(--accent); border-color: transparent; }
+#projects .project-status { margin: 8px 0 0; color: var(--page-muted); font: 600 .75rem/1.5 system-ui, sans-serif; }
 #projects .repo-header .repo-stat--stars { color: var(--accent); }
 .repo-contributions { list-style: none; padding: 0; margin: 0; min-width: 0; display: grid; gap: 12px; }
 .repo-contribution { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; min-width: 0; align-items: center; color: var(--page-muted); line-height: 1.7; font-size: .85rem; }
